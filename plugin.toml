@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-npm-packages"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "npm package search subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-npm-packages"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "npm.package/list",
+  "npm.package/get",
+  "npm.package/schema",
+  "health/check",
+]
+subject_kinds = ["npm.package"]
+
+[[env]]
+key = "NPM_SEARCH"
+description = "Optional npm registry search query. Defaults to keywords:typescript."
+required = false
+
+[[env]]
+key = "NPM_QUALITY_WEIGHT"
+description = "Optional npm search quality weight."
+required = false
+
+[[env]]
+key = "NPM_POPULARITY_WEIGHT"
+description = "Optional npm search popularity weight."
+required = false
+
+[[env]]
+key = "NPM_MAINTENANCE_WEIGHT"
+description = "Optional npm search maintenance weight."
+required = false
+
+[[env]]
+key = "NPM_REGISTRY_API_URL"
+description = "Optional npm registry API base URL. Defaults to https://registry.npmjs.org."
+required = false
+
+[[env]]
+key = "NPM_LOCAL_QUERY"
+description = "Optional local text query applied to returned packages."
+required = false
+
+[[env]]
+key = "NPM_LIMIT"
+description = "Optional maximum package count from 1 to 250. Defaults to 20."
+required = false
